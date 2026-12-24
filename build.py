@@ -21,7 +21,7 @@ def parse_md(path: Path):
                 if ":" in line:
                     k, v = line.split(":", 1)
                     meta[k.strip()] = v.strip()
-    html = markdown.markdown(body)
+    html = markdown.markdown(body, extensions=["fenced_code", "tables"])
     return meta, html
 
 entries = []
