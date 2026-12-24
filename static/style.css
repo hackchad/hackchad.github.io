@@ -1,0 +1,30 @@
+:root {
+    --bg: #000000;
+    --fg: #222222;
+    --muted: #666666;
+    --border: #bbbbbb;
+    --code-bg: #222222;
+    --link: #0969d1;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+    --bg: #000000;
+    --fg: #222222;
+    --muted: #666666;
+    --border: #bbbbbb;
+    --code-bg: #222222;
+    --link: #0969d1;
+    }
+}
+
+body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    background: var(--bg);
+    color: var(--fg);
+}
