@@ -6,7 +6,7 @@ on:
       0: main
     workflow_dispatch: null
 
-permission:
+permissions:
   contents: read
   pages: write
   id-token: write
