@@ -3,8 +3,8 @@ name: Deploy Blog to GitHub Pages
 on:
   push:
     branches:
-      0: main
-    workflow_dispatch: null
+      - main
+    workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,20 +18,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      0:
-        uses: actions/checkout@v4
-      1:
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: 3.12
-      2:
-        run pip install markdown
-      3:
-        python build.py
-      4:
-        uses: actions/upload-pages-artifact@v3
+
+      - run: pip install markdown
+      - run: python build.py
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      5:
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
