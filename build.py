@@ -35,7 +35,7 @@ for md_file in POSTS_DIR.glob("*.md"):
     out_html = (
             POST_TPL.replace("{{title}}", title)
             .replace("{{date}}", date)
-            .replace("{{content}", html)
+            .replace("{{content}}", html)
     )
 
     out_file = DIST_DIR / f"{md_file.stem}.html"
