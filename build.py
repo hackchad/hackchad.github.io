@@ -3,6 +3,7 @@ import markdown
 import shutil
 
 POSTS_DIR = Path("posts")
+PAGES_DIR = Path("pages")
 DIST_DIR = Path("dist")
 POST_TPL = Path("templates/posts.html").read_text(encoding="utf-8")
 INDEX_TPL = Path("templates/index.html").read_text(encoding="utf-8")
@@ -25,6 +26,18 @@ def parse_md(path: Path):
     return meta, html
 
 entries = []
+
+if PAGES_DIR.exists():
+    for md_file in PAGES_DIR.glob("*.md"):
+        meta, html = parse_md(md_file)
+        title = meta.get("title", md_file.stem)
+
+    out_html = (
+            POST_TPL.replace("{{title}}", title)
+            .replace("{{date}}", "")
+            .replace("{{content}}", html)
+    )
+    (DIST_DIR / f"{md_file.stem}.html").write_text(out_html, encoding="utf-8")
 
 for md_file in POSTS_DIR.glob("*.md"):
     meta, html = parse_md(md_file)
